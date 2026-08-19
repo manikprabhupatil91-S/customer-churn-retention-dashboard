@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Churn, Retention & Revenue Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">ChurnIntel 360</div>
+          <div class="brand-subtitle">Revenue Intelligence</div>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item active" data-tab="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Executive Overview
+        </li>
+        <li class="nav-item" data-tab="risk-explorer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Risk Scorer & Directory
+        </li>
+        <li class="nav-item" data-tab="cohorts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          Cohorts & Funnel
+        </li>
+        <li class="nav-item" data-tab="simulator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Revenue Simulator
+        </li>
+        <li class="nav-item" data-tab="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Reports & Export
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="dataset-badge">
+          <div class="dataset-badge-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="dataset-info">
+            <p>Telco Dataset</p>
+            <span>7,043 Customers</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-title-group">
+          <h1 id="page-heading">Executive Intelligence Overview</h1>
+          <p id="page-subheading">Real-time churn metrics, MRR exposure, and retention analytics</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-glass" id="btn-export-quick">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Quick CSV Export
+          </button>
+          <button class="btn btn-primary" id="btn-run-calc">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Run Risk Assessment
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB 1: EXECUTIVE DASHBOARD -->
+      <section id="tab-dashboard" class="tab-content active">
+        <!-- KPI Row -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Total Churn Rate</span>
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value text-rose" id="kpi-churn-rate">26.5%</div>
+            <div class="kpi-subtext">
+              <span class="badge-trend up-bad">▲ 1.4% vs last qtr</span>
+              <span>1,869 churned users</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">MRR Lost to Churn</span>
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value text-cyan" id="kpi-mrr-lost">$139,130</div>
+            <div class="kpi-subtext">
+              <span>out of $456,116 Total MRR</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Average Tenure</span>
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value text-emerald" id="kpi-avg-tenure">32.4 mo</div>
+            <div class="kpi-subtext">
+              <span class="badge-trend down-good">Active Avg: 37.6 mo</span>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">High Risk Accounts</span>
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value text-amber" id="kpi-high-risk">2,140</div>
+            <div class="kpi-subtext">
+              <span class="badge-trend up-bad">Score > 70/100</span>
+              <span>Immediate outreach</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row 1 -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Churn Rate by Contract Type</h3>
+                <span class="text-muted" style="font-size: 0.8rem;">Month-to-Month accounts show highest vulnerability</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-contract-churn"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Internet & Tech Support Impact</h3>
+                <span class="text-muted" style="font-size: 0.8rem;">Fiber Optic without Tech Support spikes churn</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-internet-churn"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row 2 -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>MRR Distribution: Active vs Churned</h3>
+                <span class="text-muted" style="font-size: 0.8rem;">Monthly charges tier comparison</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-mrr-dist"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Tenure Bucket Churn Breakdown</h3>
+                <span class="text-muted" style="font-size: 0.8rem;">First 12 months critical lifecycle period</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-tenure-buckets"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: RISK EXPLORER & SCORER -->
+      <section id="tab-risk-explorer" class="tab-content">
+        <!-- Interactive Risk Calculator -->
+        <div class="card-section" style="margin-bottom: 1.75rem;">
+          <div class="section-header">
+            <div>
+              <h3>Predictive Risk Assessment Engine</h3>
+              <span class="text-muted" style="font-size: 0.82rem;">Adjust account variables to calculate churn risk and generate retention recommendations</span>
+            </div>
+          </div>
+
+          <div class="scorer-layout">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Contract Type</label>
+                <select id="calc-contract" class="form-control">
+                  <option value="Month-to-month">Month-to-month</option>
+                  <option value="One year">One year</option>
+                  <option value="Two year">Two year</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Internet Service</label>
+                <select id="calc-internet" class="form-control">
+                  <option value="Fiber optic">Fiber Optic</option>
+                  <option value="DSL">DSL</option>
+                  <option value="No">No Internet</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Tenure (Months)</label>
+                <input type="number" id="calc-tenure" class="form-control" value="6" min="1" max="72">
+              </div>
+
+              <div class="form-group">
+                <label>Monthly Charges ($)</label>
+                <input type="number" id="calc-charges" class="form-control" value="85.50" step="0.50">
+              </div>
+
+              <div class="form-group">
+                <label>Tech Support</label>
+                <select id="calc-techsupport" class="form-control">
+                  <option value="No">No Tech Support</option>
+                  <option value="Yes">Yes Tech Support</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Payment Method</label>
+                <select id="calc-payment" class="form-control">
+                  <option value="Electronic check">Electronic Check</option>
+                  <option value="Bank transfer (automatic)">Bank Transfer</option>
+                  <option value="Credit card (automatic)">Credit Card</option>
+                  <option value="Mailed check">Mailed Check</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="score-result-card">
+              <div class="gauge-circle" id="calc-gauge" style="--score-pct: 78;">
+                <div class="gauge-inner">
+                  <span class="score-val text-rose" id="calc-score-num">78%</span>
+                  <span class="score-lbl">Churn Risk</span>
+                </div>
+              </div>
+              <div id="calc-recommendation" style="font-size: 0.85rem; font-weight: 600; color: var(--text-primary);">
+                High Risk: Offer 1-Year Contract Discount ($15/mo) + Free TechSupport.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Explorer Table -->
+        <div class="card-section">
+          <div class="section-header">
+            <h3>Customer Directory & Risk Analysis</h3>
+            <div class="table-controls">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="table-search" placeholder="Search Customer ID...">
+              </div>
+
+              <select id="filter-risk" class="select-filter">
+                <option value="all">All Risk Tiers</option>
+                <option value="high">High Risk (>70%)</option>
+                <option value="medium">Medium Risk (40-70%)</option>
+                <option value="low">Low Risk (<40%)</option>
+              </select>
+
+              <select id="filter-contract" class="select-filter">
+                <option value="all">All Contracts</option>
+                <option value="Month-to-month">Month-to-month</option>
+                <option value="One year">One year</option>
+                <option value="Two year">Two year</option>
+              </select>
+
+              <select id="filter-status" class="select-filter">
+                <option value="all">All Statuses</option>
+                <option value="churned">Churned Only</option>
+                <option value="active">Active Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Customer ID</th>
+                  <th>Status</th>
+                  <th>Risk Score</th>
+                  <th>Contract</th>
+                  <th>Internet</th>
+                  <th>Tenure</th>
+                  <th>Monthly Charge</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="customer-table-body">
+                <!-- Dynamic Rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: COHORTS & FUNNEL -->
+      <section id="tab-cohorts" class="tab-content">
+        <div class="card-section">
+          <div class="section-header">
+            <div>
+              <h3>Customer Retention Cohort Heatmap</h3>
+              <span class="text-muted" style="font-size: 0.82rem;">Percentage of retained accounts over tenure months</span>
+            </div>
+          </div>
+          <div class="cohort-table-wrapper">
+            <table class="cohort-table" id="cohort-heatmap-table">
+              <!-- Dynamically generated cohort matrix -->
+            </table>
+          </div>
+        </div>
+
+        <div class="charts-grid" style="margin-top: 1.5rem;">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Lifecycle Retention Funnel</h3>
+                <span class="text-muted" style="font-size: 0.8rem;">Stage-by-stage customer retention rate</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-retention-funnel"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Payment Method vs Churn Profile</h3>
+                <span class="text-muted" style="font-size: 0.8rem;">Electronic check displays 45%+ churn rate</span>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="chart-payment-churn"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: REVENUE SIMULATOR -->
+      <section id="tab-simulator" class="tab-content">
+        <div class="card-section simulator-card">
+          <div class="section-header">
+            <div>
+              <h3>Revenue Preservation & Campaign ROI Simulator</h3>
+              <span class="text-muted" style="font-size: 0.85rem;">Model financial impact and net returns of targeted retention initiatives</span>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div>
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>Target Month-to-Month Churn Reduction</span>
+                  <span class="font-mono text-cyan" id="sim-val-reduction">15%</span>
+                </div>
+                <input type="range" id="sim-slider-reduction" class="range-slider" min="5" max="50" value="15" step="5">
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>Campaign Outreach & Adoption Rate</span>
+                  <span class="font-mono text-cyan" id="sim-val-outreach">60%</span>
+                </div>
+                <input type="range" id="sim-slider-outreach" class="range-slider" min="10" max="100" value="60" step="5">
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>Incentive Cost per Target Account ($/mo)</span>
+                  <span class="font-mono text-cyan" id="sim-val-cost">$10.00</span>
+                </div>
+                <input type="range" id="sim-slider-cost" class="range-slider" min="0" max="30" value="10" step="2">
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; justify-content: center;">
+              <div class="sim-output-grid">
+                <div class="sim-output-card">
+                  <h4>Retained Accounts</h4>
+                  <div class="val" id="sim-out-accounts">148</div>
+                </div>
+
+                <div class="sim-output-card">
+                  <h4>Saved MRR</h4>
+                  <div class="val text-emerald" id="sim-out-mrr">$11,025</div>
+                </div>
+
+                <div class="sim-output-card">
+                  <h4>Net Annual ROI</h4>
+                  <div class="val text-cyan" id="sim-out-roi">320%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card" style="margin-top: 1.5rem;">
+          <div class="chart-header">
+            <div>
+              <h3>Projected 12-Month Revenue Impact Curve</h3>
+              <span class="text-muted" style="font-size: 0.8rem;">Cumulative MRR preserved over time</span>
+            </div>
+          </div>
+          <div class="chart-container" style="min-height: 320px;">
+            <canvas id="chart-sim-curve"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: REPORTS & EXPORT -->
+      <section id="tab-reports" class="tab-content">
+        <div class="card-section">
+          <div class="section-header">
+            <div>
+              <h3>Executive Intelligence Reports</h3>
+              <p class="text-muted" style="font-size: 0.85rem;">Generate structured executive briefs or export raw dataset intelligence</p>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+            <div class="kpi-card">
+              <h4 style="font-size: 1rem; margin-bottom: 0.5rem; color: var(--text-heading);">Executive Churn Audit</h4>
+              <p class="text-muted" style="font-size: 0.8rem; margin-bottom: 1.25rem;">Full statistical breakdown of revenue exposure, vulnerability segments, and contract migrations.</p>
+              <button class="btn btn-primary" id="btn-export-pdf">Download Audit Report (JSON)</button>
+            </div>
+
+            <div class="kpi-card">
+              <h4 style="font-size: 1rem; margin-bottom: 0.5rem; color: var(--text-heading);">High Risk Accounts Target List</h4>
+              <p class="text-muted" style="font-size: 0.8rem; margin-bottom: 1.25rem;">CSV list of all accounts with Risk Score > 70% with recommended retention offers.</p>
+              <button class="btn btn-glass" id="btn-export-highrisk">Export High Risk CSV</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Customer Detail Modal -->
+  <div class="modal-overlay" id="customer-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-cust-id" style="font-size: 1.2rem; color: var(--text-heading);">Account #7590-VHVEG</h3>
+          <span id="modal-cust-status" class="badge badge-danger" style="margin-top: 0.25rem;">Churned</span>
+        </div>
+        <button class="modal-close" id="modal-close-btn">&times;</button>
+      </div>
+
+      <div id="modal-cust-body" style="font-size: 0.9rem;">
+        <!-- Modal details populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Dataset Script -->
+  <script src="dataset.js"></script>
+  <!-- Load Main Logic Script -->
+  <script src="app.js"></script>
+</body>
+</html>
